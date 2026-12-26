@@ -1,0 +1,66 @@
+table dim_station
+
+	column station_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: station_id
+
+	column cp
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cp
+
+	column ville
+		dataType: string
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: ville
+
+	column type_route
+		dataType: string
+		summarizeBy: none
+		sourceColumn: type_route
+
+	column latitude
+		dataType: double
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitude
+
+	column longitude
+		dataType: double
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitude
+
+	column nb_services
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: nb_services
+
+	column automate_24_24
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: automate_24_24
+
+	column departement
+		dataType: string
+		summarizeBy: none
+		sourceColumn: departement
+
+	column region
+		dataType: string
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: region
+
+	partition dim_station = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\prix-carburants-2025\donnees\dim_station.csv"), [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"station_id", type text}, {"cp", type text}, {"ville", type text}, {"type_route", type text}, {"latitude", type number}, {"longitude", type number}, {"nb_services", Int64.Type}, {"automate_24_24", Int64.Type}, {"departement", type text}, {"region", type text}}, "en-US")
+				in
+				    Types
+

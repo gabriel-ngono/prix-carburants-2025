@@ -1,0 +1,23 @@
+{
+ "gazole_moyen_2025": 1.641,
+ "e10_moyen_2025": 1.703,
+ "gazole_mois_min": {
+  "mois": "2025-05",
+  "prix_moyen": 1.564
+ },
+ "gazole_mois_max": {
+  "mois": "2025-01",
+  "prix_moyen": 1.722
+ },
+ "gazole_decile_10": 1.577,
+ "gazole_decile_90": 1.732,
+ "gazole_ecart_d90_d10_plein_50L": 7.73,
+ "departement_gazole_moins_cher": {
+  "departement": "29",
+  "prix_moyen": 1.593
+ },
+ "departement_gazole_plus_cher_metropole": {
+  "departement": "75",
+  "prix_moyen": 1.783
+ }
+}

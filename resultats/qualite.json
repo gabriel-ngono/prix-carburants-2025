@@ -1,0 +1,104 @@
+{
+ "stations": 14420,
+ "releves_bruts": 5302458,
+ "releves_propres": 5289177,
+ "regles": [
+  {
+   "regle": "Relevé vide (station sans prix)",
+   "lignes_retirees": 4658
+  },
+  {
+   "regle": "Doublon exact station + carburant + date",
+   "lignes_retirees": 1
+  },
+  {
+   "regle": "Station hors référentiel (code postal 99999 ou type inconnu)",
+   "lignes_retirees": 0
+  },
+  {
+   "regle": "Prix aberrant (hors 3 x écart interquartile du carburant)",
+   "lignes_retirees": 8622
+  }
+ ],
+ "stations_sans_coordonnees": 69,
+ "stations_hors_referentiel": [
+  {
+   "station_id": "13500010",
+   "cp": "13500",
+   "ville": "Martigues"
+  },
+  {
+   "station_id": "99999001",
+   "cp": "99999",
+   "ville": "Paris"
+  }
+ ],
+ "prix_par_carburant": [
+  {
+   "carburant": "E10",
+   "count": 1347507.0,
+   "mean": 1.712,
+   "std": 0.089,
+   "min": 1.314,
+   "25%": 1.649,
+   "50%": 1.698,
+   "75%": 1.76,
+   "max": 2.096
+  },
+  {
+   "carburant": "E85",
+   "count": 578873.0,
+   "mean": 0.763,
+   "std": 0.082,
+   "min": 0.46,
+   "25%": 0.709,
+   "50%": 0.749,
+   "75%": 0.791,
+   "max": 1.041
+  },
+  {
+   "carburant": "GPLc",
+   "count": 271302.0,
+   "mean": 0.991,
+   "std": 0.076,
+   "min": 0.646,
+   "25%": 0.939,
+   "50%": 0.984,
+   "75%": 1.049,
+   "max": 1.37
+  },
+  {
+   "carburant": "Gazole",
+   "count": 1519771.0,
+   "mean": 1.648,
+   "std": 0.098,
+   "min": 1.213,
+   "25%": 1.579,
+   "50%": 1.636,
+   "75%": 1.7,
+   "max": 2.067
+  },
+  {
+   "carburant": "SP95",
+   "count": 281418.0,
+   "mean": 1.726,
+   "std": 0.066,
+   "min": 1.434,
+   "25%": 1.684,
+   "50%": 1.717,
+   "75%": 1.769,
+   "max": 2.02
+  },
+  {
+   "carburant": "SP98",
+   "count": 1290306.0,
+   "mean": 1.817,
+   "std": 0.102,
+   "min": 1.336,
+   "25%": 1.741,
+   "50%": 1.796,
+   "75%": 1.879,
+   "max": 2.292
+  }
+ ]
+}

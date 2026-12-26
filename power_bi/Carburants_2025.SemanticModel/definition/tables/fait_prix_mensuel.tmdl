@@ -1,0 +1,68 @@
+table fait_prix_mensuel
+
+	measure 'Prix moyen' = DIVIDE ( SUMX ( fait_prix_mensuel, fait_prix_mensuel[prix_moyen] * fait_prix_mensuel[duree_jours] ), SUM ( fait_prix_mensuel[duree_jours] ) )
+		formatString: 0.000 "€"
+
+	measure 'Prix Gazole' = CALCULATE ( [Prix moyen], fait_prix_mensuel[carburant] = "Gazole" )
+		formatString: 0.000 "€"
+
+	measure 'Prix E10' = CALCULATE ( [Prix moyen], fait_prix_mensuel[carburant] = "E10" )
+		formatString: 0.000 "€"
+
+	measure 'Nb stations' = DISTINCTCOUNT ( fait_prix_mensuel[station_id] )
+		formatString: #,0
+
+	measure Relevés = SUM ( fait_prix_mensuel[nb_releves] )
+		formatString: #,0
+
+	measure 'Surcoût autoroute gazole plein 50 L' = VAR pa = CALCULATE ( [Prix Gazole], dim_station[type_route] = "Autoroute" ) VAR pr = CALCULATE ( [Prix Gazole], dim_station[type_route] = "Route" ) RETURN 50 * ( pa - pr )
+		formatString: 0.00 "€"
+
+	column station_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: station_id
+
+	column carburant
+		dataType: string
+		summarizeBy: none
+		sourceColumn: carburant
+
+	column mois
+		dataType: string
+		summarizeBy: none
+		sourceColumn: mois
+
+	column prix_moyen
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: prix_moyen
+
+	column nb_releves
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: nb_releves
+
+	column duree_jours
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: duree_jours
+
+	column date_mois
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: date_mois
+
+	partition fait_prix_mensuel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\prix-carburants-2025\donnees\fait_prix_mensuel.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"station_id", type text}, {"carburant", type text}, {"mois", type text}, {"prix_moyen", type number}, {"nb_releves", Int64.Type}, {"duree_jours", type number}}, "en-US"),
+				    AvecDate = Table.AddColumn(Types, "date_mois", each Date.FromText([mois] & "-01"), type date)
+				in
+				    AvecDate
+

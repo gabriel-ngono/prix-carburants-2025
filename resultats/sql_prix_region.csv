@@ -1,0 +1,77 @@
+region,carburant,prix_moyen
+Bretagne,E10,1.6612
+Pays de la Loire,E10,1.6744
+Hauts-de-France,E10,1.6846
+Nouvelle-Aquitaine,E10,1.6848
+Normandie,E10,1.6857
+Centre-Val de Loire,E10,1.6996
+Grand Est,E10,1.7031
+Occitanie,E10,1.7048
+Bourgogne-Franche-Comté,E10,1.7119
+Provence-Alpes-Côte d'Azur,E10,1.7131
+Auvergne-Rhône-Alpes,E10,1.7235
+Île-de-France,E10,1.7462
+Corse,E10,1.8242
+Pays de la Loire,E85,0.7283
+Bretagne,E85,0.7321
+Normandie,E85,0.735
+Hauts-de-France,E85,0.738
+Nouvelle-Aquitaine,E85,0.7386
+Centre-Val de Loire,E85,0.7494
+Grand Est,E85,0.7515
+Occitanie,E85,0.7529
+Provence-Alpes-Côte d'Azur,E85,0.7643
+Bourgogne-Franche-Comté,E85,0.7711
+Auvergne-Rhône-Alpes,E85,0.7747
+Île-de-France,E85,0.7784
+Bretagne,GPLc,0.9442
+Pays de la Loire,GPLc,0.97
+Grand Est,GPLc,0.9745
+Hauts-de-France,GPLc,0.9747
+Normandie,GPLc,0.9752
+Nouvelle-Aquitaine,GPLc,0.9798
+Provence-Alpes-Côte d'Azur,GPLc,0.9852
+Centre-Val de Loire,GPLc,0.9986
+Île-de-France,GPLc,0.9989
+Occitanie,GPLc,1.0018
+Bourgogne-Franche-Comté,GPLc,1.0091
+Auvergne-Rhône-Alpes,GPLc,1.0092
+Corse,GPLc,1.2897
+Bretagne,Gazole,1.6045
+Pays de la Loire,Gazole,1.6191
+Normandie,Gazole,1.6237
+Hauts-de-France,Gazole,1.6252
+Nouvelle-Aquitaine,Gazole,1.6271
+Occitanie,Gazole,1.633
+Centre-Val de Loire,Gazole,1.6383
+Provence-Alpes-Côte d'Azur,Gazole,1.6434
+Grand Est,Gazole,1.6443
+Bourgogne-Franche-Comté,Gazole,1.6477
+Auvergne-Rhône-Alpes,Gazole,1.6514
+Île-de-France,Gazole,1.6908
+Corse,Gazole,1.7519
+Bretagne,SP95,1.7045
+Hauts-de-France,SP95,1.7228
+Normandie,SP95,1.7254
+Pays de la Loire,SP95,1.7277
+Centre-Val de Loire,SP95,1.7322
+Nouvelle-Aquitaine,SP95,1.7339
+Grand Est,SP95,1.7394
+Île-de-France,SP95,1.7505
+Bourgogne-Franche-Comté,SP95,1.7514
+Provence-Alpes-Côte d'Azur,SP95,1.752
+Occitanie,SP95,1.7538
+Auvergne-Rhône-Alpes,SP95,1.7613
+Corse,SP95,1.837
+Bretagne,SP98,1.7534
+Pays de la Loire,SP98,1.7696
+Normandie,SP98,1.7765
+Hauts-de-France,SP98,1.779
+Nouvelle-Aquitaine,SP98,1.7817
+Centre-Val de Loire,SP98,1.7942
+Grand Est,SP98,1.7956
+Occitanie,SP98,1.8031
+Provence-Alpes-Côte d'Azur,SP98,1.8167
+Bourgogne-Franche-Comté,SP98,1.817
+Auvergne-Rhône-Alpes,SP98,1.8268
+Île-de-France,SP98,1.8491

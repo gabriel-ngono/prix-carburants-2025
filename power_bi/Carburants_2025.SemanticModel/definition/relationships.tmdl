@@ -1,0 +1,4 @@
+relationship fait_vers_station
+	fromColumn: fait_prix_mensuel.station_id
+	toColumn: dim_station.station_id
+
