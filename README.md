@@ -1,75 +1,37 @@
-# Prix des carburants en France en 2025
+# Le prix des carburants en France en 2025
 
-Analyse de **5,3 millions de prix** publiés par les stations-service françaises : collecte, nettoyage, indicateurs en Python et en SQL, tableau de bord web et rapport Power BI.
+Où et quand le plein coûtait-il le moins cher en 2025 ? Pour le savoir, j'ai analysé 5,3 millions de prix affichés par les stations-service françaises, avec Python et SQL, puis j'ai mis les résultats dans un rapport Power BI.
 
 ![Rapport Power BI](captures/power_bi.jpg)
 
-## Ce que disent les données
+## Ce qu'on apprend
 
-| Question | Réponse (2025) |
-|---|---|
-| Prix moyen du gazole / du SP95-E10 | 1,641 €/L / 1,703 €/L |
-| Mois le plus cher / le moins cher pour le gazole | janvier (1,722 €) / mai (1,564 €) |
-| Région la moins chère / la plus chère pour le gazole | Bretagne (1,60 €) / Corse (1,75 €) |
-| Surcoût d'un plein de 50 L de gazole sur autoroute | 8,42 € (+10,3 %) |
-| Écart entre les 10 % de stations les plus chères et les 10 % les moins chères | 7,73 € par plein de 50 L |
+- Le gazole a coûté 1,641 € le litre en moyenne, et le SP95-E10 1,703 €.
+- Pour le gazole, janvier a été le mois le plus cher (1,722 €) et mai le moins cher (1,564 €).
+- La Bretagne est la région où le gazole est le moins cher (1,60 €). La Corse est la plus chère (1,75 €).
+- Sur l'autoroute, un plein de 50 litres de gazole coûte 8,42 € de plus, soit 10,3 %.
+- Entre les 10 % de stations les plus chères et les 10 % les moins chères, l'écart est de 7,73 € pour un plein de 50 litres.
 
-## Le point de méthode qui change le résultat
+## Le piège dans les données
 
-Le fichier officiel contient des **changements** de prix, pas un prix par jour. Une moyenne simple donne trop de poids aux stations qui changent souvent leurs prix, surtout celles d'autoroute, qui sont aussi les plus chères.
+Le fichier officiel note chaque changement de prix. Si on fait une simple moyenne, une station qui change ses prix tous les jours compte beaucoup plus que sa voisine. C'est surtout le cas sur l'autoroute, où les prix sont aussi les plus élevés.
 
-Chaque prix est donc **pondéré par la durée pendant laquelle il est resté affiché** (15 jours au maximum). Une moyenne simple surestime le prix d'environ 1 centime par litre.
+J'ai donc donné à chaque prix un poids selon le temps où il est resté affiché, avec un maximum de 15 jours. Sans cette correction, le prix moyen est surestimé d'environ 1 centime par litre.
 
-## Les étapes
+## Le tri
 
-| Étape | Script | Résultat |
-|---|---|---|
-| 1. Extraction | `src/01_extraction.py` | lecture en flux d'un XML de 386 Mo : 14 420 stations, 5 302 458 relevés |
-| 2. Qualité et indicateurs | `src/02_qualite_et_indicateurs.py` | 4 règles de nettoyage, 5 289 177 relevés gardés, indicateurs pandas |
-| 3. SQL | `src/03_sql.py`, `sql/indicateurs.sql` | 5 requêtes (jointure, CTE, fenêtrage) comparées automatiquement à pandas |
-| 4. Tableau de bord web | `src/04_tableau_de_bord.py` | page Plotly avec carte des stations |
-| 5 et 6. Power BI | `src/05_…`, `src/06_…`, `power_bi/` | modèle en étoile et 6 mesures DAX |
+Au départ, il y avait 5 302 458 prix relevés dans 14 420 stations. J'ai retiré 4 658 relevés vides, un doublon et 8 622 prix aberrants. Il en reste 5 289 177.
 
-Règles de nettoyage :
+Pour repérer les prix aberrants, chaque carburant a sa propre limite. L'E85 vaut environ 0,76 € et le gazole 1,65 € : avec une limite commune, tout l'E85 aurait disparu.
 
-| Règle | Relevés retirés |
-|---|---|
-| Relevé vide | 4 658 |
-| Doublon exact (station, carburant, date) | 1 |
-| Station hors référentiel | 0 |
-| Prix aberrant : hors de 3 fois l'écart interquartile, **carburant par carburant** | 8 622 |
+Les résultats ont été calculés avec pandas, puis recalculés en SQL pour vérifier qu'ils sont identiques. Le rapport Power BI repose sur un modèle en étoile et 6 mesures DAX. Il existe aussi une page web avec la carte des stations :
 
-Le seuil est calculé par carburant parce que l'E85 vaut environ 0,76 € et le gazole 1,65 € : avec un seuil unique, tout l'E85 aurait été supprimé.
+![Page web avec la carte des stations](captures/tableau_de_bord.png)
 
-![Tableau de bord web](captures/tableau_de_bord.png)
+## Ce qu'il faut garder en tête
 
-## Refaire l'analyse
+Le maximum de 15 jours est mon choix : un prix resté affiché plus longtemps ne compte que pour 15 jours. Seules 20 stations d'autoroute vendent du SP95 : c'est trop peu pour comparer, donc ce carburant n'apparaît pas dans la comparaison avec l'autoroute. Enfin, le fichier officiel ne dit pas à quelle enseigne appartient chaque station.
 
-1. Télécharger le fichier annuel 2025 sur [prix-carburants.gouv.fr](https://www.prix-carburants.gouv.fr/rubrique/opendata/) et le placer ici : `data_brutes/PrixCarburants_annuel_2025.zip`.
-2. Lancer les scripts :
+Les données viennent de [prix-carburants.gouv.fr](https://www.prix-carburants.gouv.fr/rubrique/opendata/) (fichier annuel 2025, Licence Ouverte). Elles sont trop lourdes pour être copiées ici, mais tout le monde peut les télécharger.
 
-```bash
-pip install -r requirements.txt
-cd src
-python 01_extraction.py
-python 02_qualite_et_indicateurs.py
-python 03_sql.py
-python 04_tableau_de_bord.py
-python 05_modele_power_bi.py   # écrit le modèle Power BI avec le chemin de votre dossier
-```
-
-3. Ouvrir `power_bi/Carburants_2025.pbip` avec Power BI Desktop.
-
-Les données et la base SQLite ne sont pas dans ce dépôt (plus de 400 Mo). Les résultats calculés sont dans `resultats/`.
-
-## Limites
-
-- Le plafond de 15 jours est un choix : un prix resté affiché plus longtemps n'est compté que 15 jours.
-- Seules 20 stations d'autoroute vendent du SP95 : la comparaison route / autoroute n'est pas fiable pour ce carburant, elle est exclue du graphique.
-- Le fichier officiel ne donne pas l'enseigne des stations.
-
-## Source et auteur
-
-Données : prix des carburants en France, flux annuel 2025, Licence Ouverte.
-
-Gabriel Ngono, élève ingénieur à l'ESEO. [LinkedIn](https://www.linkedin.com/in/gabriel-ngono)
+Gabriel Ngono, élève ingénieur à l'ESEO. Vous pouvez m'écrire sur [LinkedIn](https://www.linkedin.com/in/gabriel-ngono).
